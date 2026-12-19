@@ -1,0 +1,19 @@
+name: Deploy Project
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, finalexam]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy public files to VM
+        run: |
+          TARGET="/var/www/student09/proj-09/public"
+          mkdir -p "$TARGET"
+          rsync -av --delete ./public/ "$TARGET/"
