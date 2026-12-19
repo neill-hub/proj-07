@@ -14,6 +14,6 @@ jobs:
 
       - name: Deploy public files to VM
         run: |
-          TARGET="/var/www/student09/proj-09/public"
-          mkdir -p "$TARGET"
-          rsync -av --delete ./public/ "$TARGET/"
+          TARGET="/var/www/student09/proj-07/public"
+          sudo mkdir -p "$TARGET"
+          sudo rsync -av --delete ./public/ "$TARGET/"
