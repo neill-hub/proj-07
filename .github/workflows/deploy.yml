@@ -16,4 +16,4 @@ jobs:
         run: |
           TARGET="/var/www/student09/proj-07/public"
           sudo mkdir -p "$TARGET"
-          sudo rsync -av --delete ./public/ "$TARGET/"
+          sudo rsync -av --delete --no-owner --no-group ./public/ "$TARGET/"
